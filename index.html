@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WC-idő követő</title>
+<meta name="description" content="WC-n töltött idő követése munkahelyen és máshol, egész évben.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="WC-követő">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🚽 WC-idő követő</h1>
+</header>
+
+<main>
+  <section class="card timer-card">
+    <div id="timerDisplay" class="timer-display">00:00</div>
+    <div id="timerState" class="timer-state">Nem fut időmérés</div>
+    <div class="timer-buttons">
+      <button id="btnWork" class="btn btn-work">▶ Munkahely</button>
+      <button id="btnAway" class="btn btn-away">▶ Máshol</button>
+      <button id="btnStop" class="btn btn-stop" hidden>■ Leállítás</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Összesítés</h2>
+    <div class="period-tabs" role="tablist">
+      <button data-period="today" class="tab active">Ma</button>
+      <button data-period="week" class="tab">Hét</button>
+      <button data-period="month" class="tab">Hónap</button>
+      <button data-period="year" class="tab">Év</button>
+    </div>
+    <table class="stats">
+      <tr><th></th><th>Munkahely</th><th>Máshol</th><th>Összesen</th></tr>
+      <tr><td>Idő</td><td id="statWorkTime">0 p</td><td id="statAwayTime">0 p</td><td id="statTotalTime">0 p</td></tr>
+      <tr><td>Alkalom</td><td id="statWorkCount">0</td><td id="statAwayCount">0</td><td id="statTotalCount">0</td></tr>
+    </table>
+    <p class="ft-line">Munkahelyi idő értéke: <strong id="statWorkFt">0 Ft</strong></p>
+  </section>
+
+  <section class="card">
+    <h2>Kézi rögzítés</h2>
+    <form id="manualForm">
+      <label>Dátum <input type="date" id="manualDate" required></label>
+      <label>Kategória
+        <select id="manualCat">
+          <option value="work">Munkahely</option>
+          <option value="away">Máshol</option>
+        </select>
+      </label>
+      <label>Időtartam (perc) <input type="number" id="manualMinutes" min="1" max="600" required></label>
+      <button type="submit" class="btn btn-small">Hozzáadás</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Legutóbbi bejegyzések</h2>
+    <ul id="entryList" class="entries"></ul>
+    <p id="noEntries" class="muted">Még nincs bejegyzés.</p>
+  </section>
+
+  <section class="card">
+    <h2>Beállítások</h2>
+    <form id="settingsForm">
+      <label>Nettó havi fizetés (Ft) <input type="number" id="setSalary" min="0" step="1000"></label>
+      <label>Havi munkaórák száma <input type="number" id="setHours" min="1" max="400" step="1"></label>
+      <button type="submit" class="btn btn-small">Mentés</button>
+    </form>
+    <p class="muted">Órabér: <span id="hourlyRate">–</span>. A munkahelyi WC-idő forintértéke ezzel számol.</p>
+    <hr>
+    <div class="data-buttons">
+      <button id="btnExport" class="btn btn-small">Export (JSON)</button>
+      <label class="btn btn-small file-label">Import<input type="file" id="importFile" accept="application/json" hidden></label>
+      <button id="btnReset" class="btn btn-small btn-danger">Minden törlése (nullázás)</button>
+    </div>
+    <p class="muted">Az adatok csak ezen a telefonon tárolódnak. Időnként érdemes exportálni egy mentést.</p>
+  </section>
+</main>
+
+<footer><p class="muted">Önálló alkalmazás — az adatok a készüléken maradnak.</p></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
